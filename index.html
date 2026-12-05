@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGOS · 思域 — 东西方哲学史与思想演进图谱</title>
+  <meta name="description" content="极简现代画廊风格的哲学史学习站：以五大历史时代为纵轴，收录 50 位东西方核心思想家、双向师承论敌谱系、4 场经典论战、24 个核心概念与 12 个思想实验。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Λ</span>
+        <span class="brand-name">LOGOS · 思域</span>
+        <span class="brand-sub">哲学史图谱</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主视图导航">
+        <button class="nav-tab active" data-view="overview" type="button">时代与论战</button>
+        <button class="nav-tab" data-view="atlas" type="button">思想图谱</button>
+        <button class="nav-tab" data-view="knowledge" type="button">概念与实验</button>
+        <button class="nav-tab" data-view="classics" type="button">公版原典</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box" aria-label="站内搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="globalSearch" type="search" placeholder="搜索哲学家、流派、概念…" autocomplete="off" />
+        </label>
+        <button id="themeToggle" class="icon-btn" type="button" title="切换明暗主题" aria-label="切换明暗主题">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="searchStatus" class="search-status hidden" role="status" aria-live="polite">
+      <div class="container search-status-inner">
+        <span id="searchSummary" class="mono"></span>
+        <div class="search-status-actions">
+          <button id="jumpToResultsBtn" class="text-btn" type="button">定位到结果</button>
+          <button id="clearSearchBtn" class="text-btn" type="button">清空</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- View 1: Overview (Hero + Eras + Debates) -->
+    <div class="app-view active" data-view="overview">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>HISTORY OF PHILOSOPHY · 横跨 2600 年的东西方思想演进</span>
+        </div>
+        <h1>哲学就是哲学史。</h1>
+        <p class="hero-lead">
+          脱离时代现场与前人的困境，哲学只是零散金句。沿着五大历史时代与双向思想谱系，看懂人类思想如何一步步发问、接力与彼此反驳。
+        </p>
+        <div class="hero-metrics">
+          <div class="metric-item"><strong id="statThinkers">50</strong><span>位思想家</span></div>
+          <div class="metric-item"><strong id="statEras">5</strong><span>大历史时代</span></div>
+          <div class="metric-item"><strong id="statConcepts">24</strong><span>个核心概念</span></div>
+          <div class="metric-item"><strong id="statExperiments">12</strong><span>个思想实验</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Workspace: Eras vs Classic Debates Switcher -->
+    <section id="eras" class="section overview-workspace">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="overviewKicker">Chronology · 01</div>
+            <h2 id="overviewHeading">五大哲学史时代纵轴</h2>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="首页板块切换">
+            <button id="ovTabEras" class="seg-btn active" type="button">五大历史时代</button>
+            <button id="ovTabDebates" class="seg-btn" type="button">四大经典论战</button>
+          </div>
+        </div>
+
+        <div id="ovPanelEras">
+          <div id="erasTabs" class="eras-tabs"></div>
+          <div id="eraDetailCard" class="era-detail-card"></div>
+        </div>
+
+        <div id="ovPanelDebates" class="hidden">
+          <div id="debatesGrid" class="debates-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- View 2: Thinkers Atlas -->
+    <div class="app-view" data-view="atlas">
+    <!-- Section 2: Thinkers Timeline & Gallery -->
+    <section id="thinkers" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Philosophy Atlas · 02</div>
+            <h2>东西方思想演进图谱</h2>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="视图切换">
+            <button id="viewTimelineBtn" class="seg-btn active" type="button">时间轴视图</button>
+            <button id="viewGalleryBtn" class="seg-btn" type="button">画廊视图</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div id="eraFilterBar" class="filter-group" role="tablist" aria-label="按时代筛选"></div>
+          <div id="traditionBar" class="segmented-control" role="tablist" aria-label="按东西方筛选"></div>
+        </div>
+        <div id="branchBar" class="branch-bar" role="tablist" aria-label="按学科分支筛选"></div>
+
+        <div id="thinkersContainer"></div>
+        <p id="thinkersEmpty" class="empty-state hidden">没有找到符合条件的思想家，试试切换时代、学科或清空搜索词。</p>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- View 3: Concepts & Experiments -->
+    <div class="app-view" data-view="knowledge">
+    <!-- Section 4: Knowledge Hub -->
+    <section id="knowledge" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Lexicon & Experiments · 04</div>
+            <h2>核心概念词典与思想实验</h2>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="知识库切换">
+            <button id="tabLexicon" class="seg-btn active" type="button">核心概念 (24)</button>
+            <button id="tabExperiments" class="seg-btn" type="button">思想实验 (12)</button>
+          </div>
+        </div>
+        <div id="knowledgeGrid" class="knowledge-grid"></div>
+        <p id="knowledgeEmpty" class="empty-state hidden">没有找到匹配的概念或思想实验，试试换个关键词。</p>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- View 4: Classics Library -->
+    <div class="app-view" data-view="classics">
+    <!-- Section 5: Public Domain Classics Library -->
+    <section id="classics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Classics Library · 05</div>
+            <h2>公版原典阅览室</h2>
+          </div>
+          <p class="section-desc">收录已入公版的东西方哲学原典（按需加载，不拖慢首页速度），点击进入极简沉浸阅读器。</p>
+        </div>
+        <div id="classicsGrid" class="classics-grid"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LOGOS · 思域 — 东西方哲学史与思想演进图谱</span>
+      <span>“哲学就是哲学史。” —— 黑格尔</span>
+    </div>
+  </footer>
+
+  <!-- Scholarly Slide-Over Reading Drawer -->
+  <div id="detailDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerName">
+    <aside class="drawer-panel">
+      <div class="drawer-top">
+        <div class="drawer-top-left">
+          <button id="drawerBackBtn" class="btn-secondary hidden" type="button" style="padding:4px 10px;font-size:0.76rem;">← 返回上一位</button>
+          <span class="pill" id="drawerTradition"></span>
+          <span class="pill pill-branch" id="drawerBranch"></span>
+          <span class="mono muted" id="drawerEraBadge"></span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="关闭阅读抽屉">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <h2 id="drawerName"></h2>
+        <p class="drawer-subline" id="drawerSubline"></p>
+
+        <blockquote class="drawer-quote" id="drawerQuote"></blockquote>
+
+        <div class="drawer-block">
+          <h3>时代背景与核心问题</h3>
+          <p id="drawerContext"></p>
+        </div>
+
+        <div class="drawer-block">
+          <h3>核心命题与论证逻辑</h3>
+          <p id="drawerArgument"></p>
+        </div>
+
+        <div class="drawer-block">
+          <h3>思想谱系（点击人物无缝跳转）</h3>
+          <div id="drawerLineage" class="lineage-grid"></div>
+        </div>
+
+        <div class="drawer-block">
+          <h3>分级阅读指南</h3>
+          <div class="reading-box">
+            <div class="reading-item">
+              <span>入门首选</span>
+              <p id="drawerIntroRead"></p>
+            </div>
+            <div class="reading-item">
+              <span>核心原典</span>
+              <p id="drawerClassicRead"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-block drawer-callout">
+          <h3>思想边界与后世批判</h3>
+          <p id="drawerBoundary"></p>
+        </div>
+
+        <div class="drawer-block">
+          <h3>关联概念（点击跳转词典）</h3>
+          <div id="drawerTags" class="drawer-tags"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="prevThinkerBtn" class="btn-secondary" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>上一位</span>
+        </button>
+        <span id="drawerIndexLabel" class="mono muted"></span>
+        <button id="nextThinkerBtn" class="btn-secondary" type="button">
+          <span>下一位</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- Classics Reader Overlay -->
+  <div id="readerOverlay" class="reader-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="readerBookTitle">
+    <div class="reader-topbar">
+      <button id="closeReaderBtn" class="btn-secondary" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        <span>返回书架</span>
+      </button>
+      <div class="reader-book-meta">
+        <strong id="readerBookTitle"></strong>
+        <span id="readerBookAuthor" class="muted"></span>
+      </div>
+      <div class="reader-font-controls" aria-label="字号调节">
+        <button class="font-btn" data-size="sm" type="button">小</button>
+        <button class="font-btn active" data-size="md" type="button">中</button>
+        <button class="font-btn" data-size="lg" type="button">大</button>
+      </div>
+    </div>
+    <div class="reader-layout">
+      <aside id="readerChapters" class="reader-sidebar" aria-label="章节目录"></aside>
+      <article class="reader-main">
+        <div class="reader-paper size-md" id="readerPaper">
+          <h2 id="readerChapterTitle"></h2>
+          <div id="readerChapterBody" class="reader-body-text"></div>
+          <div class="reader-pager">
+            <button id="prevChapterBtn" class="btn-secondary" type="button">上一章</button>
+            <span id="chapterIndexLabel" class="mono muted"></span>
+            <button id="nextChapterBtn" class="btn-secondary" type="button">下一章</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
